@@ -1,0 +1,1175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PM Pod SOT — March 2026</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤖</text></svg>">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* ========================================
+       VIBE DESIGN SYSTEM — Night/Black Theme
+       ======================================== */
+    :root {
+      --bg-primary: #000000;
+      --bg-secondary: #1F2244;
+      --bg-hover: #292D4A;
+      --text-primary: #FFFFFF;
+      --text-secondary: #A9AEBE;
+      --border-color: rgba(255,255,255,0.15);
+      --accent: #6161FF;
+      --accent-glow: rgba(97,97,255,0.15);
+      --done: #00CA72;
+      --working: #FFCC00;
+      --stuck: #FB275D;
+      --teal: #00C2D3;
+      --sky: #579BFC;
+      --grape: #9D50DD;
+      --orange: #FF642E;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --radius-xl: 24px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 72px;
+    }
+
+    body {
+      font-family: 'Poppins', -apple-system, sans-serif;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ========================================
+       NAV
+       ======================================== */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(0,0,0,0.85);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border-color);
+      padding: 0 32px;
+    }
+
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      height: 64px;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .nav-inner::-webkit-scrollbar { display: none; }
+
+    .nav-brand {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      margin-right: 16px;
+      padding-right: 16px;
+      border-right: 1px solid var(--border-color);
+    }
+
+    .nav-inner a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 6px 14px;
+      border-radius: 8px;
+      white-space: nowrap;
+      transition: all 0.2s;
+    }
+
+    .nav-inner a:hover {
+      color: var(--text-primary);
+      background: var(--bg-secondary);
+    }
+
+    /* ========================================
+       SECTIONS — shared
+       ======================================== */
+    section {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 80px 32px;
+    }
+
+    .section-label {
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-size: 40px;
+      font-weight: 600;
+      line-height: 1.15;
+      margin-bottom: 16px;
+      max-width: 700px;
+    }
+
+    .section-subtitle {
+      font-size: 18px;
+      color: var(--text-secondary);
+      max-width: 600px;
+      line-height: 1.6;
+      margin-bottom: 48px;
+    }
+
+    .divider {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+
+    .divider hr {
+      border: none;
+      border-top: 1px solid var(--border-color);
+    }
+
+    /* ========================================
+       HERO
+       ======================================== */
+    #hero {
+      padding-top: 100px;
+      padding-bottom: 100px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 100px;
+      padding: 6px 16px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      margin-bottom: 24px;
+    }
+
+    .badge-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--done);
+    }
+
+    .hero-pod {
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin-bottom: 8px;
+    }
+
+    .hero-title {
+      font-size: clamp(40px, 6vw, 64px);
+      font-weight: 700;
+      line-height: 1.08;
+      margin-bottom: 24px;
+      max-width: 800px;
+    }
+
+    .hero-title .gradient-text {
+      background: linear-gradient(135deg, var(--accent), var(--done));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-subtitle {
+      font-size: 18px;
+      color: var(--text-secondary);
+      max-width: 640px;
+      line-height: 1.7;
+      margin-bottom: 56px;
+    }
+
+    /* Value prop cards */
+    .value-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .value-card {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .value-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 30px var(--accent-glow);
+    }
+
+    .value-card-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      margin-bottom: 16px;
+    }
+
+    .value-card h3 {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .value-card p {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    /* ========================================
+       LOGO
+       ======================================== */
+    .monday-logo {
+      margin-bottom: 32px;
+    }
+
+    .monday-logo svg {
+      height: 28px;
+      width: auto;
+    }
+
+    /* ========================================
+       AGENT CARDS (Vision section)
+       ======================================== */
+    .agent-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+    }
+
+    .agent-card {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .agent-card-header {
+      padding: 32px 28px 24px;
+      position: relative;
+      border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    }
+
+    .agent-card.purple .agent-card-header {
+      background: linear-gradient(135deg, #2E19AA 0%, #6161FF 50%, #DED4FC 100%);
+    }
+    .agent-card.teal .agent-card-header {
+      background: linear-gradient(135deg, #0C86AB 0%, #00C2D3 50%, #D1FAFF 100%);
+    }
+    .agent-card.green .agent-card-header {
+      background: linear-gradient(135deg, #025231 0%, #00CA72 50%, #BCFE90 100%);
+    }
+
+    .agent-card-header h3 {
+      font-size: 28px;
+      font-weight: 700;
+      line-height: 1.15;
+      color: #fff;
+      max-width: 65%;
+    }
+
+    .agent-card-number {
+      font-size: 64px;
+      font-weight: 700;
+      color: rgba(255,255,255,0.12);
+      position: absolute;
+      top: 16px;
+      right: 24px;
+      line-height: 1;
+    }
+
+    .agent-card-body {
+      padding: 24px 28px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .agent-card-body .agent-desc {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.65;
+      margin-bottom: 20px;
+      flex: 1;
+    }
+
+    .agent-card-body .agent-tagline {
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.4;
+      margin-bottom: 20px;
+    }
+
+    .agent-card.purple .agent-tagline { color: var(--working); }
+    .agent-card.teal .agent-tagline { color: var(--working); }
+    .agent-card.green .agent-tagline { color: var(--working); }
+
+    .agent-status-box {
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      border: 1px solid;
+    }
+
+    .agent-status-box .agent-status-label {
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .agent-status-box .agent-status-detail {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    .agent-status-box.functional {
+      background: rgba(0,202,114,0.08);
+      border-color: rgba(0,202,114,0.3);
+    }
+    .agent-status-box.functional .agent-status-label {
+      color: var(--done);
+    }
+
+    .agent-status-box.not-functional {
+      background: rgba(251,39,93,0.08);
+      border-color: rgba(251,39,93,0.3);
+    }
+    .agent-status-box.not-functional .agent-status-label {
+      color: var(--stuck);
+    }
+
+    .agent-status-box.in-progress {
+      background: rgba(255,204,0,0.08);
+      border-color: rgba(255,204,0,0.3);
+    }
+    .agent-status-box.in-progress .agent-status-label {
+      color: var(--working);
+    }
+
+    /* ========================================
+       METRICS
+       ======================================== */
+    .metric-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+
+    .metric-card {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+    }
+
+    .metric-card .metric-label {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+
+    .metric-card .metric-value {
+      font-size: 36px;
+      font-weight: 700;
+    }
+
+    .metric-card .metric-delta {
+      font-size: 13px;
+      margin-top: 6px;
+    }
+
+    .metric-delta.up { color: var(--done); }
+    .metric-delta.down { color: var(--stuck); }
+    .metric-delta.neutral { color: var(--working); }
+
+    /* ========================================
+       PIPELINE FLOW
+       ======================================== */
+    .pipeline-flow {
+      display: flex;
+      align-items: flex-start;
+      gap: 0;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      scrollbar-width: thin;
+      scrollbar-color: var(--bg-hover) transparent;
+    }
+
+    .pipeline-step {
+      flex: 1;
+      min-width: 200px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      position: relative;
+    }
+
+    .pipeline-step-card {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 24px 20px;
+      width: 100%;
+      min-height: 200px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .pipeline-step-number {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 16px;
+      flex-shrink: 0;
+    }
+
+    .pipeline-step-card h4 {
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 8px;
+      line-height: 1.3;
+    }
+
+    .pipeline-step-card p {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+      margin-bottom: 14px;
+      flex: 1;
+    }
+
+    .pipeline-step-tag {
+      display: inline-block;
+      padding: 4px 14px;
+      border-radius: 100px;
+      font-size: 11px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .pipeline-arrow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 6px;
+      padding-top: 90px;
+      color: var(--text-secondary);
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    .pipeline-details {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+      margin-top: 32px;
+    }
+
+    .pipeline-detail-card {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+    }
+
+    .pipeline-detail-card h4 {
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .pipeline-detail-card p {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    @media (max-width: 768px) {
+      .pipeline-flow {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .pipeline-arrow {
+        padding: 8px 0;
+        transform: rotate(90deg);
+      }
+      .pipeline-step { min-width: unset; }
+    }
+
+    .status-pill {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 100px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .status-pill.done { background: var(--done); color: #000; }
+    .status-pill.working { background: var(--working); color: #000; }
+    .status-pill.stuck { background: var(--stuck); color: #fff; }
+    .status-pill.review { background: var(--grape); color: #fff; }
+    .status-pill.ready { background: var(--teal); color: #000; }
+    .status-pill.not-started { background: #C4C4C4; color: #000; }
+
+    /* ========================================
+       GUARDRAILS / CHECKLIST
+       ======================================== */
+    .guardrail-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 20px;
+    }
+
+    .guardrail-card {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+    }
+
+    .guardrail-card h4 {
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .guardrail-card .icon-circle {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+
+    .guardrail-card p {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    /* ========================================
+       BOARD PREVIEW
+       ======================================== */
+    .board-preview {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+
+    .board-header {
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .board-header .board-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+
+    .board-header h4 {
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .board-body {
+      padding: 20px 24px;
+    }
+
+    .board-row {
+      display: grid;
+      grid-template-columns: 1fr 120px 100px 100px;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+      align-items: center;
+      font-size: 13px;
+    }
+
+    .board-row:last-child { border-bottom: none; }
+
+    .board-row.header {
+      color: var(--text-secondary);
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    /* ========================================
+       REALITY CHECK / CALLOUT
+       ======================================== */
+    .callout {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-left: 3px solid var(--working);
+      border-radius: var(--radius-md);
+      padding: 24px 28px;
+      margin-bottom: 20px;
+    }
+
+    .callout h4 {
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .callout p {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    .callout.green { border-left-color: var(--done); }
+    .callout.amber { border-left-color: var(--working); }
+    .callout.red { border-left-color: var(--stuck); }
+
+    /* ========================================
+       STATUS TIMELINE
+       ======================================== */
+    .timeline {
+      position: relative;
+      padding-left: 32px;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 7px;
+      top: 8px;
+      bottom: 8px;
+      width: 2px;
+      background: var(--border-color);
+    }
+
+    .timeline-item {
+      position: relative;
+      padding-bottom: 32px;
+    }
+
+    .timeline-item:last-child { padding-bottom: 0; }
+
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -28px;
+      top: 6px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      border: 2px solid var(--accent);
+      background: var(--bg-primary);
+    }
+
+    .timeline-item.done::before {
+      background: var(--done);
+      border-color: var(--done);
+    }
+
+    .timeline-item.active::before {
+      background: var(--accent);
+      border-color: var(--accent);
+      box-shadow: 0 0 12px var(--accent-glow);
+    }
+
+    .timeline-item h4 {
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .timeline-item .timeline-date {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+
+    .timeline-item p {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    /* ========================================
+       FOOTER
+       ======================================== */
+    footer {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 40px 32px 60px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    footer .footer-links {
+      display: flex;
+      gap: 20px;
+    }
+
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    /* ========================================
+       ACCENT BAR
+       ======================================== */
+    .accent-bar {
+      background: var(--accent);
+      border-radius: var(--radius-lg);
+      padding: 24px 32px;
+      margin-top: 48px;
+    }
+
+    .accent-bar p {
+      font-size: 16px;
+      font-weight: 500;
+      color: #fff;
+    }
+
+    /* ========================================
+       RESPONSIVE
+       ======================================== */
+    @media (max-width: 768px) {
+      section { padding: 48px 20px; }
+      .section-title { font-size: 28px; }
+      .board-row { grid-template-columns: 1fr; gap: 4px; }
+      .board-row.header { display: none; }
+      .agent-grid { grid-template-columns: 1fr; }
+      .value-grid { grid-template-columns: 1fr; }
+      .metric-grid { grid-template-columns: 1fr 1fr; }
+      footer { flex-direction: column; gap: 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============================== NAV ============================== -->
+  <nav>
+    <div class="nav-inner">
+      <span class="nav-brand">PM Pod SOT — March 2026</span>
+      <a href="#hero">Overview</a>
+      <a href="#vision">Vision</a>
+      <a href="#pipeline">Pipeline</a>
+      <a href="#guardrails">Guardrails</a>
+      <a href="#boards">Boards</a>
+      <a href="#reality">Reality check</a>
+    </div>
+  </nav>
+
+  <!-- ============================== HERO ============================== -->
+  <section id="hero">
+
+    <!-- monday.com logo (exact SVG from brand assets — do not modify) -->
+    <div class="monday-logo">
+      <svg viewBox="0 0 542.3 126.9" xmlns="http://www.w3.org/2000/svg" style="height:28px">
+        <g>
+          <path fill="#FB275D" d="M24.8,87.2c-3.7,0-7.1-1.9-8.9-5.1c-1.8-3.1-1.7-6.9,0.3-9.9L34.5,44c1.9-3.1,5.4-4.9,9.1-4.8c3.7,0.1,7.1,2.1,8.8,5.3c1.7,3.2,1.5,7-0.5,9.9L33.4,82.6C31.6,85.4,28.3,87.2,24.8,87.2z"/>
+          <path fill="#FFCC00" d="M56.1,87.2c-3.7,0-7.1-1.9-8.9-5c-1.8-3.1-1.7-6.9,0.3-9.9l18.4-28.1c1.9-3.1,5.3-5,9.1-4.9s7.1,2.1,8.8,5.3s1.5,7-0.7,10l-18.4,28C62.9,85.4,59.6,87.1,56.1,87.2L56.1,87.2z"/>
+          <path fill="#00CA72" d="M86.7,87.2c5.6,0,10.2-4.6,10.2-10.2s-4.6-10.2-10.2-10.2S76.5,71.4,76.5,77C76.5,82.7,81,87.2,86.7,87.2z"/>
+          <path fill="#FFFFFF" d="M170.9,41.8c5.6,0,10,1.7,13.3,5.1s5,8.1,5,14.1v26.2h-13.7V62.8c0-2.9-0.8-5.1-2.3-6.7s-3.6-2.4-6.3-2.4s-4.8,0.8-6.4,2.4c-1.5,1.5-2.2,3.8-2.2,6.7v24.4h-13.7V62.8c0-2.9-0.8-5.1-2.3-6.7s-3.6-2.4-6.3-2.4s-4.8,0.8-6.4,2.4c-1.5,1.5-2.2,3.8-2.2,6.7v24.4h-13.8V42.3h13.8v5.6c1.4-1.9,3.2-3.3,5.5-4.4c2.2-1.1,4.8-1.7,7.6-1.7c3.4,0,6.4,0.7,9,2.2c2.7,1.5,4.8,3.5,6.3,6.2c1.6-2.5,3.7-4.5,6.4-6C164.8,42.5,167.7,41.8,170.9,41.8z"/>
+          <path fill="#FFFFFF" d="M216.8,87.8c-4.4,0-8.4-0.9-11.9-2.8c-3.5-1.9-6.2-4.6-8.3-8c-2-3.5-3-7.6-3-12.2s1-8.7,3.1-12.1c2-3.5,4.8-6.2,8.4-8.1c3.5-1.9,7.5-2.8,11.9-2.8s8.4,0.9,11.9,2.8s6.3,4.6,8.4,8.1c2,3.5,3.1,7.5,3.1,12.1s-1.1,8.7-3.1,12.2s-4.9,6.2-8.4,8C225.2,86.8,221.2,87.8,216.8,87.8z M216.8,75.8c2.6,0,4.9-1,6.7-2.9c1.9-1.9,2.8-4.7,2.8-8.3s-0.9-6.3-2.7-8.3c-1.8-1.9-4-2.9-6.6-2.9c-2.7,0-4.9,1-6.7,2.9s-2.6,4.6-2.6,8.3c0,3.6,0.9,6.3,2.6,8.3C212,74.9,214.2,75.8,216.8,75.8z"/>
+          <path fill="#FFFFFF" d="M272.5,41.8c5.3,0,9.4,1.7,12.5,5.2c3.2,3.4,4.8,8,4.8,14v26.2h-13.7V62.8c0-3-0.8-5.3-2.3-7c-1.6-1.7-3.6-2.5-6.3-2.5c-2.6,0-4.7,0.8-6.3,2.5c-1.6,1.7-2.3,4-2.3,7v24.4h-13.8V42.3h13.8v5.9c1.4-2,3.3-3.5,5.6-4.7C266.9,42.3,269.6,41.8,272.5,41.8z"/>
+          <path fill="#FFFFFF" d="M294.2,64.6c0-4.6,0.9-8.7,2.6-12.1c1.8-3.5,4.2-6.2,7.2-8c3-1.9,6.4-2.8,10-2.8c3,0,5.6,0.6,8,1.8c2.5,1.2,4.4,2.9,5.8,5V27.7h13.8v59.5h-13.8v-6.4c-1.3,2.1-3.1,3.9-5.5,5.2c-2.4,1.3-5.1,1.9-8.3,1.9c-3.7,0-7-0.9-10-2.8s-5.4-4.6-7.2-8.1C295.1,73.3,294.2,69.2,294.2,64.6z M327.8,64.7c0-3.4-1-6.1-2.9-8.1s-4.2-3-6.9-3c-2.7,0-5.1,1-7,3c-1.9,1.9-2.8,4.6-2.8,8s0.9,6.2,2.8,8.2s4.3,3,7,3s5-1,6.9-3C326.9,70.8,327.8,68.1,327.8,64.7z"/>
+          <path fill="#FFFFFF" d="M346.4,64.6c0-4.6,0.9-8.7,2.6-12.1c1.8-3.5,4.2-6.2,7.2-8c3-1.9,6.4-2.8,10-2.8c3.2,0,5.9,0.6,8.3,1.9s4.3,3,5.5,5.1v-6.3h13.8v44.9H380v-6.4c-1.3,2.1-3.2,3.8-5.6,5.1s-5.1,1.9-8.3,1.9c-3.6,0-7-0.9-10-2.8c-3-1.9-5.4-4.6-7.2-8.1C347.2,73.3,346.4,69.2,346.4,64.6z M380,64.7c0-3.4-1-6.1-2.9-8.1s-4.2-3-6.9-3c-2.7,0-5.1,1-7,3c-1.9,1.9-2.8,4.6-2.8,8s0.9,6.2,2.8,8.2s4.3,3,7,3s5-1,6.9-3C379,70.8,380,68.1,380,64.7z"/>
+          <path fill="#FFFFFF" d="M447.1,42.2L419,108.4h-14.8l10.3-22.8l-18.3-43.4h15.4L422,70.3l10.3-28.1L447.1,42.2L447.1,42.2z"/>
+          <path fill="#FFFFFF" d="M438.8,87.7c-1.2,0-2.2-0.4-3.1-1.1c-0.8-0.8-1.2-1.7-1.2-2.9s0.4-2.1,1.2-2.8c0.8-0.8,1.8-1.2,3.1-1.2c1.2,0,2.2,0.4,3,1.2c0.8,0.7,1.2,1.7,1.2,2.8s-0.4,2.1-1.2,2.9C441,87.3,440,87.7,438.8,87.7z"/>
+          <path fill="#FFFFFF" d="M448.7,77.2c0-2.1,0.4-3.9,1.3-5.5s2-2.8,3.5-3.6c1.5-0.9,3.2-1.3,5.2-1.3c2.5,0,4.6,0.6,6.2,1.9c1.6,1.2,2.8,3,3.3,5.2h-5.5c-0.3-0.9-0.8-1.6-1.5-2c-0.7-0.5-1.5-0.8-2.5-0.8c-1.5,0-2.6,0.5-3.5,1.6c-0.9,1-1.3,2.5-1.3,4.5c0,1.9,0.4,3.4,1.3,4.5c0.9,1,2,1.6,3.5,1.6c2.1,0,3.4-0.9,4-2.8h5.5c-0.6,2.2-1.7,3.9-3.3,5.2c-1.6,1.3-3.7,1.9-6.2,1.9c-1.9,0-3.7-0.4-5.2-1.3c-1.5-0.9-2.7-2.1-3.5-3.6C449.1,81.1,448.7,79.3,448.7,77.2z"/>
+          <path fill="#FFFFFF" d="M480.1,87.6c-1.9,0-3.7-0.4-5.2-1.3c-1.5-0.9-2.8-2.1-3.7-3.7c-0.9-1.6-1.3-3.4-1.3-5.5s0.5-3.9,1.4-5.5s2.2-2.8,3.8-3.6c1.6-0.9,3.3-1.3,5.3-1.3s3.7,0.4,5.3,1.3c1.6,0.8,2.8,2.1,3.7,3.6c0.9,1.6,1.4,3.4,1.4,5.5s-0.5,3.9-1.4,5.5s-2.2,2.8-3.8,3.7C483.9,87.2,482.1,87.6,480.1,87.6z M480.1,83.2c0.9,0,1.8-0.2,2.6-0.7c0.8-0.5,1.5-1.1,2-2s0.7-2,0.7-3.3c0-1.9-0.5-3.4-1.5-4.4s-2.2-1.6-3.7-1.6s-2.7,0.5-3.7,1.6c-1,1-1.5,2.5-1.5,4.4s0.5,3.4,1.4,4.4C477.5,82.7,478.7,83.2,480.1,83.2z"/>
+          <path fill="#FFFFFF" d="M518.7,66.8c2.5,0,4.5,0.8,6,2.3s2.3,3.6,2.3,6.3v11.8h-5.1V76.1c0-1.6-0.4-2.8-1.2-3.6c-0.8-0.8-1.9-1.3-3.3-1.3c-1.4,0-2.5,0.4-3.3,1.3c-0.8,0.8-1.2,2-1.2,3.6v11.1h-5.1V76.1c0-1.6-0.4-2.8-1.2-3.6c-0.8-0.8-1.9-1.3-3.3-1.3s-2.5,0.4-3.4,1.3c-0.8,0.8-1.2,2-1.2,3.6v11.1h-5.1V67h5.1v2.4c0.6-0.8,1.5-1.5,2.5-2s2.2-0.7,3.4-0.7c1.6,0,3,0.3,4.2,1s2.2,1.6,2.9,2.8c0.6-1.2,1.6-2.1,2.8-2.8C515.9,67.2,517.3,66.8,518.7,66.8z"/>
+        </g>
+      </svg>
+    </div>
+
+    <div class="badge">
+      <span class="badge-dot"></span>
+      Internal
+    </div>
+
+    <p class="hero-pod">PM Agentic Solutions Pod · Leadership readout</p>
+
+    <h1 class="hero-title">
+      Product management<br>
+      with <span class="gradient-text">AI agents</span>
+    </h1>
+
+    <p class="hero-subtitle">
+      Most of what fills a PM's week is coordination, not creation. The part that requires judgment deserves their full attention.
+    </p>
+
+    <div class="value-grid">
+      <div class="value-card">
+        <div class="value-card-icon" style="background: rgba(97,97,255,0.15);">📋</div>
+        <h3>Automate the backlog</h3>
+        <p>Agent triages, enriches, and prioritizes incoming requests so PMs focus on decisions, not data entry.</p>
+      </div>
+      <div class="value-card">
+        <div class="value-card-icon" style="background: rgba(0,202,114,0.15);">⚡</div>
+        <h3>Faster spec-to-ship</h3>
+        <p>From rough idea to structured PRD in minutes. Fewer handoff gaps, fewer lost requirements.</p>
+      </div>
+      <div class="value-card">
+        <div class="value-card-icon" style="background: rgba(255,204,0,0.15);">🔍</div>
+        <h3>Surface what matters</h3>
+        <p>Cross-board insights and dependency flags surface before standup, not after the deadline passes.</p>
+      </div>
+    </div>
+
+  </section>
+
+  <div class="divider"><hr></div>
+
+  <!-- ============================== VISION ============================== -->
+  <section id="vision">
+    <p class="section-label">Vision</p>
+    <h2 class="section-title">Three agents. One product workflow.</h2>
+    <p class="section-subtitle">
+      End-to-end product management pipeline — from raw signal to shipped feature, without the coordination tax.
+    </p>
+
+    <div class="agent-grid">
+      <div class="agent-card purple">
+        <div class="agent-card-header">
+          <span class="agent-card-number">01</span>
+          <h3>Product signals collector</h3>
+        </div>
+        <div class="agent-card-body">
+          <p class="agent-desc">
+            Creates items in the Feedback Loops Management board. For each item: defines the solution, adds an update with supporting evidence and strategic justification ("why build it, why now"). Deduplicates against existing backlog items, merging new feedback as evidence on matches. Summarizes every run with what was collected and created.
+          </p>
+          <p class="agent-tagline">You set the product strategy. The agent collects the signals.</p>
+          <div class="agent-status-box functional">
+            <p class="agent-status-label">Functional</p>
+            <p class="agent-status-detail">Live and collecting signals from connected feedback sources into the Feedback Loops Management board.</p>
+          </div>
+        </div>
+      </div>
+      <div class="agent-card teal">
+        <div class="agent-card-header">
+          <span class="agent-card-number">02</span>
+          <h3>Planning agent</h3>
+        </div>
+        <div class="agent-card-body">
+          <p class="agent-desc">
+            Generates structured PRDs from rough notes. Identifies dependencies across boards. Estimates effort based on historical data. Flags resource conflicts before work begins.
+          </p>
+          <p class="agent-tagline">You make the call. The agent builds the case.</p>
+          <div class="agent-status-box in-progress">
+            <p class="agent-status-label">Partially functional</p>
+            <p class="agent-status-detail">Can create updates on items but unable to generate docs. Document creation is not yet supported by the agent framework.</p>
+          </div>
+        </div>
+      </div>
+      <div class="agent-card green">
+        <div class="agent-card-header">
+          <span class="agent-card-number">03</span>
+          <h3>Delivery agent</h3>
+        </div>
+        <div class="agent-card-body">
+          <p class="agent-desc">
+            Tracks project progress and milestone completion. Auto-generates stakeholder status updates. Detects blockers and escalates proactively. Compiles release notes from completed items.
+          </p>
+          <p class="agent-tagline">You ship the product. The agent keeps everyone informed.</p>
+          <div class="agent-status-box not-functional">
+            <p class="agent-status-label">Not functional</p>
+            <p class="agent-status-detail">Architecture defined. No working prototype yet.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"><hr></div>
+
+  <!-- ============================== PIPELINE ============================== -->
+  <section id="pipeline">
+    <p class="section-label">End-to-end pipeline</p>
+    <h2 class="section-title">From raw signal to shipped PRD</h2>
+    <p class="section-subtitle">
+      Agent names: Product Signals Collector (intake), Planning Agent (spec generation)
+    </p>
+
+    <div class="pipeline-flow">
+
+      <div class="pipeline-step">
+        <div class="pipeline-step-card">
+          <div class="pipeline-step-number" style="background: rgba(87,155,252,0.2); color: var(--sky);">1</div>
+          <h4>Signals gathered</h4>
+          <p>Feedback collected from Steam, Reddit, Slack, internal channels, and playtesting into source boards.</p>
+          <span class="pipeline-step-tag" style="background: rgba(87,155,252,0.15); color: var(--sky);">Board triggers</span>
+        </div>
+      </div>
+
+      <div class="pipeline-arrow">→</div>
+
+      <div class="pipeline-step">
+        <div class="pipeline-step-card">
+          <div class="pipeline-step-number" style="background: rgba(97,97,255,0.2); color: var(--accent);">2</div>
+          <h4>Signals processed</h4>
+          <p>Agent aggregates, deduplicates, prioritizes, and summarizes feedback into backlog items with evidence.</p>
+          <span class="pipeline-step-tag" style="background: rgba(0,202,114,0.15); color: var(--done);">AI agent — live</span>
+        </div>
+      </div>
+
+      <div class="pipeline-arrow">→</div>
+
+      <div class="pipeline-step">
+        <div class="pipeline-step-card">
+          <div class="pipeline-step-number" style="background: rgba(255,204,0,0.2); color: var(--working);">3</div>
+          <h4>PM reviews + prioritizes</h4>
+          <p>PM reviews curated backlog, validates agent reasoning, and selects items to move into planning.</p>
+          <span class="pipeline-step-tag" style="background: rgba(255,204,0,0.15); color: var(--working);">Human decision</span>
+        </div>
+      </div>
+
+      <div class="pipeline-arrow">→</div>
+
+      <div class="pipeline-step">
+        <div class="pipeline-step-card">
+          <div class="pipeline-step-number" style="background: rgba(0,194,211,0.2); color: var(--teal);">4</div>
+          <h4>PRD generated</h4>
+          <p>Planning agent drafts a structured PRD from the selected item, ready for team review and refinement.</p>
+          <span class="pipeline-step-tag" style="background: rgba(255,204,0,0.15); color: var(--working);">AI agent — partial</span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Detail cards below the flow -->
+    <div class="pipeline-details">
+      <div class="pipeline-detail-card">
+        <h4 style="color: var(--accent);">🤖 Product Signals Collector</h4>
+        <p>Reads from 5 feedback source boards. Creates items in Feedback Loops Management with defined solutions, supporting evidence, and "why build / why now" justification. Deduplicates against existing backlog. Summarizes each run.</p>
+      </div>
+      <div class="pipeline-detail-card">
+        <h4 style="color: var(--teal);">🤖 Planning Agent</h4>
+        <p>Takes prioritized backlog items and generates PRD content as item updates. Cannot yet create standalone monday docs — output is limited to structured updates on the item. PM assembles and distributes the final spec.</p>
+      </div>
+      <div class="pipeline-detail-card">
+        <h4 style="color: var(--working);">👤 Human in the loop</h4>
+        <p>The PM owns all prioritization and go/no-go decisions. Agents recommend and draft — they never commit to roadmaps or publish specs without explicit PM approval.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"><hr></div>
+
+  <!-- ============================== GUARDRAILS ============================== -->
+  <section id="guardrails">
+    <p class="section-label">Guardrails</p>
+    <h2 class="section-title">What we're watching closely</h2>
+    <p class="section-subtitle">
+      Constraints and safety boundaries for agent behavior in production PM workflows.
+    </p>
+
+    <div class="guardrail-grid">
+      <div class="guardrail-card">
+        <h4>
+          <span class="icon-circle" style="background: rgba(251,39,93,0.15); color: var(--stuck);">⛔</span>
+          No auto-commit to roadmaps
+        </h4>
+        <p>Agents can recommend prioritization but never commit items to the roadmap without PM approval. Human-in-the-loop on all planning decisions.</p>
+      </div>
+      <div class="guardrail-card">
+        <h4>
+          <span class="icon-circle" style="background: rgba(255,204,0,0.15); color: var(--working);">⚠️</span>
+          Priority overrides are flagged
+        </h4>
+        <p>When agent-assigned priority differs from PM input by more than one level, a review notification fires to the PM and their lead.</p>
+      </div>
+      <div class="guardrail-card">
+        <h4>
+          <span class="icon-circle" style="background: rgba(0,202,114,0.15); color: var(--done);">✅</span>
+          All outputs are traceable
+        </h4>
+        <p>Every agent action (classification, PRD draft, status update) links back to the source data and reasoning chain.</p>
+      </div>
+      <div class="guardrail-card">
+        <h4>
+          <span class="icon-circle" style="background: rgba(97,97,255,0.15); color: var(--accent);">🔒</span>
+          Scoped to workspace boundaries
+        </h4>
+        <p>Agents operate within their assigned workspace. Cross-workspace reads require explicit board-level permissions.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"><hr></div>
+
+  <!-- ============================== BOARDS ============================== -->
+  <section id="boards">
+    <p class="section-label">Boards</p>
+    <h2 class="section-title">What the agent sees</h2>
+    <p class="section-subtitle">
+      The Product Signals Collector reads from 5 feedback source boards and writes to the Feedback Loops Management board. Evidence stays grounded in real feedback.
+    </p>
+
+    <div style="display: grid; grid-template-columns: 1fr auto 1fr; gap: 24px; align-items: center;">
+
+      <!-- SOURCE BOARDS -->
+      <div class="board-preview">
+        <div class="board-header">
+          <span class="board-dot" style="background: var(--sky);"></span>
+          <h4>Data sources</h4>
+        </div>
+        <div class="board-body" style="padding: 16px 24px;">
+          <div style="display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.05);">
+            <span style="display: inline-flex; align-items: center; gap: 6px; background: rgba(87,155,252,0.12); border: 1px solid rgba(87,155,252,0.25); border-radius: 6px; padding: 4px 12px; font-size: 13px; font-weight: 500; white-space: nowrap;">📋 Steam Feedback Form</span>
+            <span style="color: var(--text-secondary); font-size: 13px;">Feedback from end users in Steam</span>
+          </div>
+          <div style="display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.05);">
+            <span style="display: inline-flex; align-items: center; gap: 6px; background: rgba(87,155,252,0.12); border: 1px solid rgba(87,155,252,0.25); border-radius: 6px; padding: 4px 12px; font-size: 13px; font-weight: 500; white-space: nowrap;">📋 Slack Feedback</span>
+            <span style="color: var(--text-secondary); font-size: 13px;">Internal feedback</span>
+          </div>
+          <div style="display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.05);">
+            <span style="display: inline-flex; align-items: center; gap: 6px; background: rgba(87,155,252,0.12); border: 1px solid rgba(87,155,252,0.25); border-radius: 6px; padding: 4px 12px; font-size: 13px; font-weight: 500; white-space: nowrap;">📋 Reddit Feedback Form</span>
+            <span style="color: var(--text-secondary); font-size: 13px;">Feedback from end users</span>
+          </div>
+          <div style="display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.05);">
+            <span style="display: inline-flex; align-items: center; gap: 6px; background: rgba(87,155,252,0.12); border: 1px solid rgba(87,155,252,0.25); border-radius: 6px; padding: 4px 12px; font-size: 13px; font-weight: 500; white-space: nowrap;">📋 Internal Feedback</span>
+            <span style="color: var(--text-secondary); font-size: 13px;">Internal feedback</span>
+          </div>
+          <div style="display: flex; align-items: center; gap: 12px; padding: 10px 0;">
+            <span style="display: inline-flex; align-items: center; gap: 6px; background: rgba(87,155,252,0.12); border: 1px solid rgba(87,155,252,0.25); border-radius: 6px; padding: 4px 12px; font-size: 13px; font-weight: 500; white-space: nowrap;">📋 Playtest Feedback</span>
+            <span style="color: var(--text-secondary); font-size: 13px;">Feedback from play testing</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ARROW -->
+      <div style="display: flex; flex-direction: column; align-items: center; gap: 6px;">
+        <span style="font-size: 32px; color: var(--accent);">→</span>
+        <span style="font-size: 11px; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 1px;">Agent</span>
+      </div>
+
+      <!-- OUTPUT BOARD -->
+      <div class="board-preview">
+        <div class="board-header">
+          <span class="board-dot" style="background: var(--done);"></span>
+          <h4>Feedback Loops Management</h4>
+        </div>
+        <div class="board-body" style="padding: 20px 24px;">
+          <p style="font-size: 14px; color: var(--text-secondary); line-height: 1.65; margin-bottom: 16px;">
+            The agent creates items here with a defined solution, supporting evidence, and strategic justification. Duplicates are merged as additional evidence on existing items.
+          </p>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+            <span style="display: inline-block; padding: 4px 12px; border-radius: 6px; font-size: 12px; font-weight: 600; background: rgba(0,202,114,0.15); color: var(--done);">Solution defined</span>
+            <span style="display: inline-block; padding: 4px 12px; border-radius: 6px; font-size: 12px; font-weight: 600; background: rgba(97,97,255,0.15); color: var(--accent);">Evidence attached</span>
+            <span style="display: inline-block; padding: 4px 12px; border-radius: 6px; font-size: 12px; font-weight: 600; background: rgba(255,204,0,0.15); color: var(--working);">Why build / why now</span>
+            <span style="display: inline-block; padding: 4px 12px; border-radius: 6px; font-size: 12px; font-weight: 600; background: rgba(251,39,93,0.15); color: var(--stuck);">Deduplication check</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Responsive fallback note -->
+    <style>
+      @media (max-width: 900px) {
+        #boards > div[style] {
+          grid-template-columns: 1fr !important;
+        }
+        #boards > div[style] > div:nth-child(2) {
+          transform: rotate(90deg);
+        }
+      }
+    </style>
+  </section>
+
+  <div class="divider"><hr></div>
+
+  <!-- ============================== REALITY CHECK ============================== -->
+  <section id="reality">
+    <p class="section-label">Reality check</p>
+    <h2 class="section-title">Where things stand, honestly</h2>
+    <p class="section-subtitle">
+      Red / Amber / Green assessment of the PM agent's core capabilities as of this evaluation.
+    </p>
+
+    <div class="callout green">
+      <h4>🟢 Backlog grooming and curation</h4>
+      <p>The Product Signals Collector handles signal intake, deduplication, and evidence-backed backlog curation reliably. Items are created with defined solutions, supporting evidence, and strategic justification. Ready for broader rollout.</p>
+    </div>
+
+    <div class="callout amber">
+      <h4>🟡 PRD and spec generation</h4>
+      <p>The agent produces solid first-pass PRD content, but output is limited to item updates. It cannot generate standalone monday docs to share with the broader team. Until doc creation is supported in the agent framework, PMs still need to manually assemble and distribute specs.</p>
+    </div>
+
+    <div class="callout red">
+      <h4>🔴 External platform integrations</h4>
+      <p>The agent has no ability to pull data from tools outside monday.com. Connections to Jira, Confluence, and other external data sources are not available. For teams that rely on cross-platform context, this is a hard blocker that limits the agent's usefulness in real workflows.</p>
+    </div>
+  </section>
+
+  <!-- ============================== FOOTER ============================== -->
+  <div class="divider"><hr></div>
+  <footer>
+    <span>PM Agentic Solutions Pod · Internal use only · March 2026</span>
+    <div class="footer-links">
+      <a href="#">Feedback form</a>
+      <a href="#">Slack: #pm-agents</a>
+      <a href="#">Full evaluation doc</a>
+    </div>
+  </footer>
+
+</body>
+</html>
